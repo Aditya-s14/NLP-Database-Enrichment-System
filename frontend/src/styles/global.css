@@ -1,0 +1,166 @@
+/* ═══════════════════════════════════════════════════════════
+   OutMate NLP Enrichment – Global Styles
+   Aesthetic: Elegant, airy, soft gradients, modern SaaS
+   Inspired by Apple + Linear + Notion
+   ═══════════════════════════════════════════════════════════ */
+
+:root {
+  /* Gradient Background */
+  --color-bg-from: #4F8FEF;
+  --color-bg-to: #BFD9F6;
+
+  /* Glass — stronger for contrast against blue bg */
+  --glass-bg: rgba(255, 255, 255, 0.18);
+  --glass-bg-hover: rgba(255, 255, 255, 0.28);
+  --glass-border: rgba(255, 255, 255, 0.25);
+  --glass-border-focus: rgba(255, 255, 255, 0.5);
+  --glass-shadow: 0 8px 32px rgba(31, 38, 135, 0.18);
+
+  /* CTA */
+  --cta-from: #3B82F6;
+  --cta-to: #2563EB;
+  --cta-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+  --cta-shadow-hover: 0 6px 20px rgba(37, 99, 235, 0.5);
+
+  /* Text — dark text on blue gradient for readability */
+  --color-text: #1A1A2E;
+  --color-text-sub: #2D2D44;
+  --color-text-muted: #4A4A6A;
+  --color-text-faint: #6B6B8A;
+  --text-shadow-heading: 0 1px 3px rgba(0, 0, 0, 0.2), 0 4px 12px rgba(15, 30, 80, 0.15);
+
+  /* Badge */
+  --badge-bg: #E0EDFF;
+  --badge-text: #1E40AF;
+
+  /* Accents */
+  --color-link: #1D4ED8;
+  --color-link-hover: #1E3A8A;
+  --color-success: #16A34A;
+  --color-error-bg: rgba(220, 38, 38, 0.12);
+  --color-error-border: rgba(220, 38, 38, 0.35);
+  --color-error-text: #991B1B;
+  --color-error-title: #B91C1C;
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
+
+  /* Radii */
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-text);
+  line-height: 1.6;
+  min-height: 100vh;
+  background: linear-gradient(160deg, var(--color-bg-from) 0%, var(--color-bg-to) 100%);
+  background-attachment: fixed;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255,255,255,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 80% 100%, rgba(59,130,246,0.08) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+/* ─── Animations ─────────────────────────────────────────── */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+@keyframes glassShine {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+/* ─── Typography ─────────────────────────────────────────── */
+h1, h2, h3 {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+  text-shadow: var(--text-shadow-heading);
+}
+
+code, pre {
+  font-family: var(--font-mono);
+}
+
+a {
+  color: var(--color-link);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+a:hover {
+  color: var(--color-link-hover);
+}
+
+::selection {
+  background: rgba(59, 130, 246, 0.4);
+  color: white;
+}
+
+textarea::placeholder,
+input::placeholder {
+  color: var(--color-text-faint) !important;
+  opacity: 1;
+}
